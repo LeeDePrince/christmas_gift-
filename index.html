@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Merry Christmas 🎄</title>
+
+<style>
+body {
+  margin: 0;
+  overflow: hidden;
+  font-family: gabriola, sans-serif;
+  color: white;
+  text-align: center;
+}
+
+/* BACKGROUND LAYERS */
+.bg {
+  position: fixed;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 1.5s ease;
+  z-index: 1;
+}
+
+#bgGift {
+  background-image: url("gift.jpg");
+}
+
+#bgChoco {
+  background-image: url("chocolate.jpg");
+}
+
+.bg.active {
+  opacity: 1;
+}
+
+/* DARK OVERLAY FOR READABILITY */
+#overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+  z-index: 2;
+}
+
+/* CONTENT */
+#content {
+  position: relative;
+  z-index: 5;
+  margin-top: 35vh;
+}
+
+p {
+  font-size: 1.5em;
+  text-shadow: 2px 2px 6px black;
+  white-space: pre-line;
+  margin: 20px;
+}
+
+button {
+  margin-top: 25px;
+  padding: 15px 25px;
+  font-size: 1.1em;
+  background: crimson;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 1.2s ease;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* PULSE EFFECT */
+button.pulse {
+  animation: pulse 3s infinite;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 5px gold; transform: scale(1); }
+  50% { box-shadow: 0 0 20px gold; transform: scale(1.05); }
+  100% { box-shadow: 0 0 5px gold; transform: scale(1); }
+}
+
+/* SNOW */
+.snow {
+  position: fixed;
+  top: -10px;
+  z-index: 6;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to { transform: translateY(110vh); }
+}
+
+/* FIREWORKS */
+.firework {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  background: gold;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 7;
+  animation: explode 0.8s forwards;
+}
+
+@keyframes explode {
+  0% { transform: translate(0,0) scale(1); opacity:1; }
+  100% { transform: translate(var(--x), var(--y)) scale(0); opacity:0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUNDS -->
+<div id="bgGift" class="bg active"></div>
+<div id="bgChoco" class="bg"></div>
+<div id="overlay"></div>
+
+<!-- CONTENT -->
+<div id="content">
+  <p id="msg">Tap the gift 🎁</p>
+  <button id="giftButton" onclick="startMagic()">Open Gift 🎅</button>
+</div>
+
+<!-- MUSIC -->
+<audio id="music" loop>
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const herName = "FRAZER CHEROTICH";
+const giftButton = document.getElementById("giftButton");
+const music = document.getElementById("music");
+const msg = document.getElementById("msg");
+
+const bgGift = document.getElementById("bgGift");
+const bgChoco = document.getElementById("bgChoco");
+
+/* FIREWORKS */
+function createFireworks(count = 35) {
+  for (let i = 0; i < count; i++) {
+    let fw = document.createElement("div");
+    fw.className = "firework";
+
+    let angle = Math.random() * Math.PI * 2;
+    let radius = 60 + Math.random() * 120;
+    fw.style.setProperty("--x", radius * Math.cos(angle) + "px");
+    fw.style.setProperty("--y", radius * Math.sin(angle) + "px");
+
+    document.body.appendChild(fw);
+    setTimeout(() => fw.remove(), 800);
+  }
+}
+
+/* MAIN ACTION */
+function startMagic() {
+  if (music.paused) music.play();
+  giftButton.disabled = true;
+
+  // Switch backgrounds
+  bgGift.classList.remove("active");
+  bgChoco.classList.add("active");
+
+  createFireworks();
+
+  msg.innerText = "";
+
+  setTimeout(() => {
+    msg.innerText =
+      `A heartfelt Christmas gift from your deskie,\nPrince de Lee 🎁`;
+  }, 1800);
+
+  setTimeout(() => {
+    msg.innerText +=
+      `\n\nMerry Christmas ${herName} 🎄`;
+  }, 3500);
+
+  setTimeout(() => {
+    msg.innerText +=
+      `\nI hope today treats you kindly and makes you smile.`;
+  }, 5200);
+
+  setTimeout(() => {
+    msg.innerText +=
+      `\nI could’ve sent a text…`;
+  }, 6800);
+
+  setTimeout(() => {
+    msg.innerText +=
+      `\nbut I chose to be extra 😌`;
+  }, 8300);
+
+  setTimeout(() => {
+    msg.innerText +=
+      `\n\nThis message was coded especially for you 💛`;
+    giftButton.disabled = false;
+    giftButton.innerText = "Play Again 🎶";
+    giftButton.classList.add("pulse");
+  }, 10000);
+}
+
+/* SNOW GENERATOR */
+for (let i = 0; i < 40; i++) {
+  let snow = document.createElement("div");
+  snow.className = "snow";
+  snow.innerHTML = "❄️";
+  snow.style.left = Math.random() * 100 + "vw";
+  snow.style.fontSize = Math.random() * 18 + 10 + "px";
+  snow.style.animationDuration = 5 + Math.random() * 5 + "s";
+
+  snow.onclick = () => snow.remove();
+  document.body.appendChild(snow);
+}
+</script>
+
+</body>
+</html>
